@@ -6,7 +6,6 @@ from sklearn.metrics import classification_report, confusion_matrix
 import joblib
 import pandas as pd
 import os
-import numpy as np
 
 base_path = os.path.dirname(__file__)
 file_path = os.path.join(base_path, 'training_dataset.csv')
@@ -26,12 +25,6 @@ y = df['label']  # 1 - правда, 0 - фейк
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
-
-stop_words_ukr = [
-    'і', 'в', 'на', 'що', 'як', 'це', 'був', 'за', 'до', 'у', 'та', 'з', 'а', 'по',
-    'день', 'знайти', 'мати', 'свій', 'той', 'який', 'про', 'він', 'вона', 'вони',
-    'бути', 'могти', 'сказати', 'один', 'цей', 'такий', 'тільки', 'ще'
-]
 
 # Модель
 model = Pipeline([
@@ -55,7 +48,7 @@ model.fit(X_train, y_train)
 # ===== ОЦІНКА МОДЕЛІ =====
 probs = model.predict_proba(X_test)[:, 1]
 
-threshold = 0.4  # спробуй 0.35–0.45
+threshold = 0.4  
 y_pred = (probs > threshold).astype(int)
 
 print("\n=== Classification Report ===")
