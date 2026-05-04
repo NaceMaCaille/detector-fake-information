@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* Основные стили для центрирования */
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            font-family: sans-serif;
+        }
+
+        /* Контейнер для элементов */
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Окно результата */
+        #result-box {
+            padding: 15px;
+            border: 1px dashed #007bff;
+            border-radius: 4px;
+            min-height: 50px;
+            color: #333;
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+
+    <form action="{% url 'web:check_news' %}" method="post">
+    {% csrf_token %}
+    <textarea name="news_text" placeholder="Введіть текст новини"></textarea>
+    <button type="submit">Перевірити</button>
+</form>
+
+{% if result %}
+    <div class="result-box">
+        <h3>Результат аналізу:</h3>
+        <p style="font-size: 24px; font-weight: bold;">{{ result }}</p>
+    </div>
+{% endif %}
+
+</body>
+</html>
